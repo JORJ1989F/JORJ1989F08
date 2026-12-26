@@ -4,7 +4,7 @@ Part of [JORJ-DOS](https://jorj1989f.github.io/JORJ1989F/). The games and apps a
 
 Produced by Jack Orville Rose Jr
 
-This repo holds 23 games and apps, about 931 MB in all.
+This repo holds 24 games and apps, about 969 MB in all.
 
 | Title | Folder | Extra files |
 | --- | --- | --- |
@@ -30,6 +30,7 @@ This repo holds 23 games and apps, about 931 MB in all.
 | Pocket Ref | `games/pocket-ref/` | `game-data` branch |
 | Rain Walk | `games/rain-walk/` |  |
 | Six Lantern Towns | `games/six-lantern-towns/` |  |
+| Soufflé Tower | `games/souffle-tower/` |  |
 | Wanderkith | `games/wanderkith/` |  |
 
 ## Good to know
