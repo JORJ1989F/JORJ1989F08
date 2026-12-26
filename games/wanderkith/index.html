@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wanderkith</title>
@@ -10,6 +10,75 @@
 <!-- Produced by Jack Orville Rose Jr -->
 <script src="../shared/truelight.js" data-look='{"detail":0.15,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0,"radius":0.6,"reach":60,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.25,"vig":0,"grain":0,"warm":0}'></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./js/data.js">
+<link rel="modulepreload" href="./js/world.js">
+<link rel="modulepreload" href="./js/rooms.js">
+<link rel="modulepreload" href="./js/land.js">
+<link rel="modulepreload" href="./js/post.js">
+<link rel="modulepreload" href="./js/surf.js">
+<link rel="modulepreload" href="./js/battle.js">
+<link rel="modulepreload" href="./js/people.js">
+<link rel="modulepreload" href="./js/kith-models.js">
+<link rel="modulepreload" href="./js/sculpt.js">
+<link rel="modulepreload" href="./js/flora.js">
+<link rel="modulepreload" href="./js/rules.js">
+<link rel="modulepreload" href="./js/story.js">
+<link rel="modulepreload" href="./js/ui.js">
+<link rel="modulepreload" href="./js/audio.js">
+<link rel="modulepreload" href="./js/util.js">
+<link rel="modulepreload" href="./js/build.js">
+<link rel="modulepreload" href="./js/human.js">
+<link rel="modulepreload" href="./js/gait.js">
+<link rel="modulepreload" href="./js/fx.js">
+<link rel="modulepreload" href="./vendor/addons/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="./vendor/addons/geometries/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="./js/strands.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/alegreya-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/figtree-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="../shared/surf/detail.jpg" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./people/cast.json">
+<link rel="prefetch" href="./people/motion.json">
+<link rel="preload" as="image" href="./surf/grass.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/grass_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/soil.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/soil_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/lichen.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/lichen_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/rock.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/rock_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/sandstone.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/sandstone_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/snow.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/snow_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/bark.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/bark_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/planks.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/planks_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/floor.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/floor_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/wood.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/wood_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/fabric.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/fabric_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/metal.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/metal_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/sky_day.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/sky_gold.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/sky_grey.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/env_hall.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/env_den.jpg" fetchpriority="low">
+<link rel="prefetch" href="./people/wren.json">
+<link rel="preload" as="image" href="./people/tex/skin_young_african_female.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./people/tex/eyes_darkbrown.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./people/tex/eyebrows_eyebrow003.png" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./people/tex/eyelashes_eyelashes01.png" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./people/tex/outfit_male_casualsuit05.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./people/tex/outfit_male_casualsuit05_normal.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./people/tex/outfit_shoes03.jpg" crossorigin fetchpriority="low">
+<style>#load{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 <script src="../shared/leave.js"></script>
 <style>
 @font-face{font-family:Alegreya;font-weight:300 900;font-display:swap;src:url(fonts/alegreya-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}

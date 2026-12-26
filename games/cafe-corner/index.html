@@ -2,7 +2,7 @@
 <html lang="en">
 <head><script src="../shared/hubpad.js" data-app="cafe-corner"></script>
 <!-- Produced by Jack Orville Rose Jr -->
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Cafe Corner</title>
 <meta name="author" content="Jack Orville Rose Jr">
@@ -13,6 +13,132 @@
 <link rel="icon" type="image/png" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png"><link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="cafe.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./js/data.js">
+<link rel="modulepreload" href="./js/sim.js">
+<link rel="modulepreload" href="./js/post.js">
+<link rel="modulepreload" href="./js/world.js">
+<link rel="modulepreload" href="./js/actors.js">
+<link rel="modulepreload" href="./js/weather.js">
+<link rel="modulepreload" href="./js/ui.js">
+<link rel="modulepreload" href="./js/input.js">
+<link rel="modulepreload" href="./js/audio.js">
+<link rel="modulepreload" href="./js/human.js">
+<link rel="modulepreload" href="./js/strands.js">
+<link rel="modulepreload" href="./js/cast.js">
+<link rel="modulepreload" href="./js/mats.js">
+<link rel="modulepreload" href="./js/plan.js">
+<link rel="modulepreload" href="./js/gi.js">
+<link rel="modulepreload" href="./js/geo.js">
+<link rel="modulepreload" href="./js/gait.js">
+<link rel="modulepreload" href="./js/acts.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/caprasimo.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/cabin-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/cabin-sketch-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/cabin-sketch-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/cabin-600.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/courier-prime-700.woff2" crossorigin>
+<link rel="prefetch" href="./assets/geo/room.json">
+<link rel="prefetch" href="./assets/geo/furn.json">
+<link rel="prefetch" href="./assets/geo/bar.json">
+<link rel="prefetch" href="./assets/geo/decor.json">
+<link rel="prefetch" href="./assets/geo/food.json">
+<link rel="prefetch" href="./assets/geo/plants.json">
+<link rel="prefetch" href="./assets/geo/street.json">
+<link rel="prefetch" href="./assets/tex/light.json">
+<link rel="preload" as="image" href="./assets/tex/light_sky.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/light_am.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/light_pm.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/light_bar.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/light_pend.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/plaster_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/bead_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/zellige_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/zellige_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/zellige_r.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/slab_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/walnut_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/walnut_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/walnut_r.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/steel_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/steel_r.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/oakv_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/oakv_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/brick_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/brick_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/plaster_n.webp" crossorigin fetchpriority="low">
+<link rel="prefetch" href="../wanderkith/people/cast.json">
+<link rel="prefetch" href="../wanderkith/people/motion.json">
+<link rel="prefetch" href="./assets/people-lod.json">
+<link rel="preload" as="image" href="./assets/tex/brickd_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/brickd_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/brickw_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/brickw_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/pavers_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/pavers_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/pavers_r.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/asphalt_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/asphalt_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/grass_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/grass_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/foliage_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/puff.png" crossorigin fetchpriority="low">
+<link rel="prefetch" href="../wanderkith/people/tamsin.json">
+<link rel="preload" as="image" href="./assets/tex/oak_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/oak_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/oak_r.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/beans_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/beans_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/fabric_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/fabric_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/leather_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/leather_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/ph_fern_02_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/ph_fern_02_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/skin_young_caucasian_female.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/eyes_lightblue.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/eyebrows_eyebrow011.png" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/eyelashes_eyelashes01.png" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/outfit_male_casualsuit05.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/outfit_male_casualsuit05_normal.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/outfit_shoes03.jpg" crossorigin fetchpriority="low">
+<link rel="prefetch" href="../wanderkith/people/hiker.json">
+<link rel="prefetch" href="../wanderkith/people/sage.json">
+<link rel="preload" as="image" href="../wanderkith/people/tex/skin_middleage_caucasian_male.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/eyes_blue.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/eyebrows_eyebrow010.png" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/outfit_fedora_cocked_dye.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/outfit_fedora_cocked_normal.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/skin_young_african_female.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/eyes_blackbrown.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/eyebrows_eyebrow006.png" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/outfit_male_casualsuit03.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/outfit_male_casualsuit03_normal.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="../wanderkith/people/tex/outfit_shoes05.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/checker_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/checker_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/terracotta_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/terracotta_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/herring_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/herring_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/marble_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/marble_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/azulejo_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/azulejo_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/stripes_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/stripes_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/floral_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/floral_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/art.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/rug_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/rug_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/ph_anthurium_botany_01_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/ph_anthurium_botany_01_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/ph_planter_pot_clay_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/ph_planter_pot_clay_n.webp" crossorigin fetchpriority="low">
+<style>#boot{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 </head>
 <body>
 <canvas id="view" aria-label="The cafe"></canvas>

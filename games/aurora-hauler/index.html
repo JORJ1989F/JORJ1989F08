@@ -1,5 +1,70 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Aurora Hauler</title>
+<html lang="en"><head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="preload" as="font" type="font/woff2" href="./fonts/chakra-petch-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/exo-2-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="./ui/steel.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./ui/frost.webp" fetchpriority="low">
+<link rel="prefetch" href="./tex/00c.webp">
+<link rel="prefetch" href="./mdl/core.json">
+<link rel="prefetch" href="./mdl/core.bin">
+<link rel="prefetch" href="./mdl/boss.json">
+<link rel="prefetch" href="./mdl/boss.bin">
+<link rel="prefetch" href="./mdl/z0.json">
+<link rel="prefetch" href="./mdl/z0.bin">
+<link rel="preload" as="image" href="./tex/felt_a.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/felt_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/cloth_n.webp" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./tex/00r.webp">
+<link rel="prefetch" href="./tex/01c.webp">
+<link rel="prefetch" href="./tex/01r.webp">
+<link rel="prefetch" href="./tex/02c.webp">
+<link rel="prefetch" href="./tex/02r.webp">
+<link rel="prefetch" href="./tex/03c.webp">
+<link rel="prefetch" href="./tex/03r.webp">
+<link rel="prefetch" href="./tex/04c.webp">
+<link rel="prefetch" href="./tex/04r.webp">
+<link rel="prefetch" href="./tex/05c.webp">
+<link rel="prefetch" href="./tex/05r.webp">
+<link rel="prefetch" href="./tex/06c.webp">
+<link rel="prefetch" href="./tex/06r.webp">
+<link rel="prefetch" href="./tex/07c.webp">
+<link rel="prefetch" href="./tex/07r.webp">
+<link rel="prefetch" href="./tex/08c.webp">
+<link rel="prefetch" href="./tex/08r.webp">
+<link rel="prefetch" href="./tex/09c.webp">
+<link rel="prefetch" href="./tex/09r.webp">
+<link rel="prefetch" href="./tex/10c.webp">
+<link rel="prefetch" href="./tex/10r.webp">
+<link rel="prefetch" href="./tex/11c.webp">
+<link rel="prefetch" href="./tex/11r.webp">
+<link rel="prefetch" href="./tex/00n.webp">
+<link rel="prefetch" href="./tex/01n.webp">
+<link rel="prefetch" href="./tex/02n.webp">
+<link rel="prefetch" href="./tex/03n.webp">
+<link rel="prefetch" href="./tex/04n.webp">
+<link rel="prefetch" href="./tex/05n.webp">
+<link rel="prefetch" href="./tex/06n.webp">
+<link rel="prefetch" href="./tex/07n.webp">
+<link rel="prefetch" href="./tex/08n.webp">
+<link rel="prefetch" href="./tex/09n.webp">
+<link rel="prefetch" href="./tex/10n.webp">
+<link rel="prefetch" href="./tex/11n.webp">
+<link rel="preload" as="image" href="./tex/smoke.png" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./plush/index.json">
+<link rel="prefetch" href="./plush/nell_s.bin">
+<link rel="prefetch" href="./plush/dov_s.bin">
+<link rel="prefetch" href="./plush/oona_s.bin">
+<link rel="prefetch" href="./plush/cass_s.bin">
+<link rel="prefetch" href="./mdl/z2.json">
+<link rel="prefetch" href="./mdl/z2.bin">
+<link rel="prefetch" href="./plush/nell.bin">
+<link rel="prefetch" href="./plush/dov.bin">
+<link rel="prefetch" href="./plush/oona.bin">
+<style>.load{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
+<title>Aurora Hauler</title>
 <meta name="claude:search" content="Aurora Hauler is a realistic 3D arcade shooter. A plush snow hare and her crew drive a six-wheeled ice rover over a cracked frozen moon, jumping craters and firing forward and up at once. 26 checkpoints, five giant bosses, a harder second run, endless and boss rush modes, two players. Keyboard, controller and touch.">
 <meta name="description" content="Haul a reactor over a cracked frozen moon with a plush crew: jump craters, fire ahead and up, and break five giant machines.">
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0c1218"><link rel="icon" href="./icon.png">  <script type="module" crossorigin src="./assets/index-D7FVn4BU.js"></script>

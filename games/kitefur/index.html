@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <!-- Kitefur: a 3D adventure trilogy. Produced by Jack Orville Rose Jr -->
-<html lang="en"><head><meta charset="utf-8"><title>Kitefur Trilogy</title>
+<html lang="en"><head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="preload" as="font" type="font/woff2" href="./font/grandstander.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./font/figtree.woff2" crossorigin>
+<style>#load{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
+<title>Kitefur Trilogy</title>
 <meta name="claude:search" content="Kitefur is a trilogy of 3D platform adventures in the browser, drawn at up to 4K. Glide, tumble and ring a tail-chime as Sorrel Kitefur through nine large maps that change as you play: night turns to morning, the sea drains away, and winter melts into spring. Three bosses, 1,000 sunseeds, hidden kite patches. Works with keys, mouse, controller or touch.">
 <meta name="author" content="Produced by Jack Orville Rose Jr"><meta name="description" content="Three 3D glide-and-tumble adventures, nine maps that wake up as you play, up to 4K.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#12304a"><meta name="apple-mobile-web-app-capable" content="yes">

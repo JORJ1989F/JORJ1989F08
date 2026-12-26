@@ -1394,7 +1394,7 @@ function startPage() {
 function splash() {
   const s = $('#splash'), done = () => { if (s.hidden) return; s.classList.add('out'); setTimeout(() => { s.hidden = true; s.classList.remove('out'); }, 360); };
   if (ui.noStart) { if (!flag.get('clay.tut') && !S.frames.length) startTut(); return; }
-  startPage(); s.hidden = false; s.onclick = done; setTimeout(done, matchMedia('(prefers-reduced-motion: reduce)').matches ? 700 : 2100);
+  startPage(); s.hidden = false; s.onclick = done; setTimeout(done, matchMedia('(prefers-reduced-motion: reduce)').matches ? 400 : 900);
 }
 function escKey() {
   if (!$('#two').hidden) return;

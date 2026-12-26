@@ -1,13 +1,89 @@
 <!DOCTYPE html>
-<html lang="en"><head><!-- Produced by Jack Orville Rose Jr --><meta charset="utf-8">
+<html lang="en"><head><!-- Produced by Jack Orville Rose Jr --><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="preload" as="font" type="font/woff2" href="./fonts/caveat-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/reenie-beanie-latin-400-normal.woff2" crossorigin>
+<link rel="prefetch" href="./assets/atlas.json">
+<link rel="preload" as="image" href="./assets/chars_0_both.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/chars_1_both.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/chars_2_both.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/chars_3_both.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/chars_4_both.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/chars_5_both.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/chars_6_both.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/chars_7_both.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tiles1_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tiles1_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tiles2_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tiles2_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tiles3_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tiles3_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tiles4_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tiles4_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tiles5_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tiles5_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/items_0_both.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/props1_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/props1_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/props2_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/props2_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/props3_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/props3_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/props4_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/props4_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/props5_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/props5_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_1_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_1_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_2_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_2_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_3_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_3_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_4_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_4_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_5_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_5_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_6_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_6_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_7_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_7_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_8_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_8_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_9_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bgs_9_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/ow1_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/ow1_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/ow2_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/ow2_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/ow3_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/ow3_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/ow4_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/ow4_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/ow5_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/ow5_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/cs_cover_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/cs_cover_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/cs_desk_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/cs_desk_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/cs_desk_day_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/cs_desk_day_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/cs_gutter_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/cs_gutter_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/cs_endpage_0_ink.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/cs_endpage_0_wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/extras_0_both.webp" fetchpriority="low">
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 <title>Dab and the Colourless Book</title>
 <meta name="author" content="Jack Orville Rose Jr">
 <meta name="claude:search" content="A hand-painted 2D platformer in a pen-and-watercolour sketchbook style. Run, jump, double jump and dash through 20 levels across 5 overworlds, stomp smudges, beat five bosses and watch colour bloom back into the pages, with animated cutscenes between worlds. Similar to a cozy Mario-style sidescroller.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <style>
-@font-face{font-family:Caveat;font-weight:500;src:url(fonts/caveat-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:Caveat;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Reenie Beanie';font-weight:400;src:url(fonts/reenie-beanie-latin-400-normal.woff2) format('woff2')}
+@font-face{font-display:swap;font-family:Caveat;font-weight:500;src:url(fonts/caveat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-display:swap;font-family:Caveat;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-display:swap;font-family:'Reenie Beanie';font-weight:400;src:url(fonts/reenie-beanie-latin-400-normal.woff2) format('woff2')}
 html,body{margin:0;height:100%;background:#2B2420;overflow:hidden;font-family:Caveat,cursive}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 canvas{display:block;background:#F3EBDA;touch-action:none;box-shadow:0 0 40px #0008}

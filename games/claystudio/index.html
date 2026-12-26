@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head><script src="../shared/stamp.js" data-updated="2026-12-25 04:58 ET"></script><script src="../shared/hubpad.js" data-app="animation/apps/claystudio"></script>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -318,6 +318,16 @@ body.playing #showUI { display: none !important; }
 <script type="importmap">
 { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
 </script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./vendor/three/three.module.js">
+<link rel="modulepreload" href="./vendor/three/addons/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="./vendor/three/addons/exporters/GLTFExporter.js">
+<link rel="modulepreload" href="./vendor/three/addons/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="./vendor/three/addons/utils/SkeletonUtils.js">
+<link rel="modulepreload" href="./vendor/three/three.core.js">
+<link rel="preload" as="image" href="./thumbs/art/splash.jpg" fetchpriority="low">
+<style>#splash{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<!-- /speed -->
 </head>
 <body>
 <div id="app">
@@ -5668,7 +5678,7 @@ function splash() {
     const finish = () => { if (over) return; over = true; el.classList.add('out'); setTimeout(() => { el.classList.add('hidden'); el.classList.remove('out'); done(); }, settings.calm ? 0 : 450); };
     el.addEventListener('click', finish, { once: true });
     window.addEventListener('keydown', finish, { once: true });
-    setTimeout(finish, settings.calm ? 600 : 2700);
+    setTimeout(finish, settings.calm ? 400 : 1300);
   });
 }
 

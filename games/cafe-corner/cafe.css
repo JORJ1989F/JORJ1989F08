@@ -1,11 +1,11 @@
 @font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2);font-display:block}
-@font-face{font-family:Cabin;src:url(fonts/cabin-400.woff2);font-weight:400}
-@font-face{font-family:Cabin;src:url(fonts/cabin-600.woff2);font-weight:600}
-@font-face{font-family:Cabin;src:url(fonts/cabin-700.woff2);font-weight:700}
-@font-face{font-family:"Cabin Sketch";src:url(fonts/cabin-sketch-400.woff2);font-weight:400}
-@font-face{font-family:"Cabin Sketch";src:url(fonts/cabin-sketch-700.woff2);font-weight:700}
-@font-face{font-family:"Courier Prime";src:url(fonts/courier-prime-400.woff2);font-weight:400}
-@font-face{font-family:"Courier Prime";src:url(fonts/courier-prime-700.woff2);font-weight:700}
+@font-face{font-display:swap;font-family:Cabin;src:url(fonts/cabin-400.woff2);font-weight:400}
+@font-face{font-display:swap;font-family:Cabin;src:url(fonts/cabin-600.woff2);font-weight:600}
+@font-face{font-display:swap;font-family:Cabin;src:url(fonts/cabin-700.woff2);font-weight:700}
+@font-face{font-display:swap;font-family:"Cabin Sketch";src:url(fonts/cabin-sketch-400.woff2);font-weight:400}
+@font-face{font-display:swap;font-family:"Cabin Sketch";src:url(fonts/cabin-sketch-700.woff2);font-weight:700}
+@font-face{font-display:swap;font-family:"Courier Prime";src:url(fonts/courier-prime-400.woff2);font-weight:400}
+@font-face{font-display:swap;font-family:"Courier Prime";src:url(fonts/courier-prime-700.woff2);font-weight:700}
 :root{color-scheme:light;--deep:#102b26;--green:#1b463e;--green2:#27594f;--white:#fbfaf6;--milk:#eef1ec;--ink:#17231f;--soft:#51615b;--line:#cfd8d1;--brass:#e0a840;--mint:#a9dccb;--red:#c93f2a;--good:#1f6e46;
   --t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}

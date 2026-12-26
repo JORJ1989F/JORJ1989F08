@@ -1,7 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="preload" as="font" type="font/woff2" href="./fonts/national-park-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/national-park-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/national-park-latin-500-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="../shared/surf/detail.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/river.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/wood.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/snow.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/board.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/steps.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/jungle.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/camp.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/bamboo.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/redwood.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/birches.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/bluebells.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/fireflies.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/gates.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/railway.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/pines.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/moss.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/cloudforest.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/gum.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/maples.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/burnt.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/toadstool.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/canopy.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/wisteria.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/baobabs.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/treehouses.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/hoarfrost.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/rhododell.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/windthrow.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/woodchapel.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/park.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/beach.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/cliffs.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/cherry.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/bayou.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/salt.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/fjord.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/mangrove.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/oasis.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/glow.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/seafloor.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/canalcity.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/harbour.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/island.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/stilts.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/blacksand.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/lagoon.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/breakwater.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/springs.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/lotus.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/marsh.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/icebergs.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/karst.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/chalk.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/greatfalls.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/wreck.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/basalt.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/icecave.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/drowned.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/towpath.jpg" fetchpriority="low">
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 
 <title>Rain walk</title>
 <meta name="author" content="Produced by Jack Orville Rose Jr">
