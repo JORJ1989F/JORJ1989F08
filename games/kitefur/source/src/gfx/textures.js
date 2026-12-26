@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { U, LAYERS } from './shared.js';
 const GLSL = /* glsl */`
-precision highp float;in vec2 vUv;out vec4 o;uniform int uL;
+precision highp float;in vec2 vUv;out vec4 o;const int uL=LAYER;
 float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 vec2 h2(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
 float n(vec2 p,vec2 r){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);
@@ -39,14 +39,15 @@ vec4 mat_(int L,vec2 u,out float r){r=.85;float g=fb(u,vec2(64.),3),w=fb(u,vec2(
 const VERT = 'out vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 export function makeTextures(renderer, size, aniso) {
   const mk = () => { const t = new THREE.WebGLArrayRenderTarget(size, size, LAYERS.length, { format: THREE.RGBAFormat, type: THREE.UnsignedByteType, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, anisotropy: aniso }); return t; };
-  const A = mk(), B = mk(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), sc = new THREE.Scene(), uL = { value: 0 }, uP = { value: 1 / size }, uK = { value: 1 };
-  const m1 = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { uL }, vertexShader: VERT, fragmentShader: GLSL + 'void main(){float r;vec4 m=mat_(uL,vUv,r);o=vec4(sqrt(clamp(m.rgb,0.,1.)),clamp(m.a,0.,1.));}', depthTest: false, depthWrite: false });
-  const m2 = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { uL, uP, uK, uS: { value: A.texture } }, vertexShader: VERT, fragmentShader: GLSL + /* glsl */`uniform mediump sampler2DArray uS;uniform float uP,uK;float H(vec2 d){return textureLod(uS,vec3(vUv+d*uP,float(uL)),0.).a;}
-    void main(){float r;mat_(uL,vUv,r);vec2 g=vec2(H(vec2(1,0))-H(vec2(-1,0)),H(vec2(0,1))-H(vec2(0,-1)))*.7+vec2(H(vec2(3,0))-H(vec2(-3,0)),H(vec2(0,3))-H(vec2(0,-3)))*.3;vec2 nn=-g*uK;nn/=max(1.,length(nn)*1.05);float c=H(vec2(0)),a=0.;for(int i=0;i<8;i++){float t=float(i)*.785;vec2 d=vec2(cos(t),sin(t));a+=max(0.,H(d*5./(uP*1024.))-c)+max(0.,H(d*12./(uP*1024.))-c);}o=vec4(nn*.5+.5,r,clamp(1.-a*.32,0.,1.));}`, depthTest: false, depthWrite: false });
-  const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m1); q.frustumCulled = false; sc.add(q);
+  const A = mk(), B = mk(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), sc = new THREE.Scene(), uP = { value: 1 / size }, uK = { value: 1 };
+  const m1 = LAYERS.map((_, LAYER) => new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, defines: { LAYER }, uniforms: {}, vertexShader: VERT, fragmentShader: GLSL + 'void main(){float r;vec4 m=mat_(uL,vUv,r);o=vec4(sqrt(clamp(m.rgb,0.,1.)),clamp(m.a,0.,1.));}', depthTest: false, depthWrite: false }));
+  const m2 = LAYERS.map((_, LAYER) => new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, defines: { LAYER }, uniforms: { uP, uK, uS: { value: A.texture } }, vertexShader: VERT, fragmentShader: GLSL + /* glsl */`uniform mediump sampler2DArray uS;uniform float uP,uK;float H(vec2 d){return textureLod(uS,vec3(vUv+d*uP,float(uL)),0.).a;}
+    void main(){float r;mat_(uL,vUv,r);vec2 g=vec2(H(vec2(1,0))-H(vec2(-1,0)),H(vec2(0,1))-H(vec2(0,-1)))*.7+vec2(H(vec2(3,0))-H(vec2(-3,0)),H(vec2(0,3))-H(vec2(0,-3)))*.3;vec2 nn=-g*uK;nn/=max(1.,length(nn)*1.05);float c=H(vec2(0)),a=0.;for(int i=0;i<8;i++){float t=float(i)*.785;vec2 d=vec2(cos(t),sin(t));a+=max(0.,H(d*5./(uP*1024.))-c)+max(0.,H(d*12./(uP*1024.))-c);}o=vec4(nn*.5+.5,r,clamp(1.-a*.32,0.,1.));}`, depthTest: false, depthWrite: false }));
+  const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m1[0]); q.frustumCulled = false; sc.add(q);
+  { const all = new THREE.Scene(); for (const m of [...m1, ...m2]) { const w = new THREE.Mesh(q.geometry, m); w.frustumCulled = false; all.add(w); } renderer.setRenderTarget(A, 0); renderer.compile(all, cam); } // one small shader per surface, all built side by side
   const strength = { turf: 2.2, sand: 2.6, snow: 2, strata: 3.4, plaster: 2.4, brass: 1.8, weave: 1.6, ice: 1.4, cobble: 3.6, brick: 3.4, slate: 3, bark: 3.2 };
-  for (const [t, m] of [[A, m1], [B, m2]]) { q.material = m; LAYERS.forEach((n, i) => { uL.value = i; uK.value = (strength[n] || 2.6) * size / 1024 * 1.1; t.texture.generateMipmaps = i === LAYERS.length - 1; renderer.setRenderTarget(t, i); renderer.render(sc, cam); }); }
-  renderer.setRenderTarget(null); m1.dispose(); m2.dispose(); U.uTexA.value = A.texture; U.uTexB.value = B.texture; return [A, B];
+  for (const [t, m] of [[A, m1], [B, m2]]) { LAYERS.forEach((n, i) => { q.material = m[i]; uK.value = (strength[n] || 2.6) * size / 1024 * 1.1; t.texture.generateMipmaps = i === LAYERS.length - 1; renderer.setRenderTarget(t, i); renderer.render(sc, cam); }); }
+  renderer.setRenderTarget(null); for (const m of [...m1, ...m2]) m.dispose(); U.uTexA.value = A.texture; U.uTexB.value = B.texture; return [A, B];
 }
 // Flat pictures drawn once with the 2D canvas: leaf sprays, petals, soft dots
 export function canvasTex(w, h, draw, srgb = true) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; return t; }

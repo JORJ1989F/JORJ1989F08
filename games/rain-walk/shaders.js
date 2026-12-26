@@ -120,10 +120,11 @@ vec2 h2(vec2 p){return vec2(h1(p),h1(p+17.17));}
 float vn(vec2 p,float per){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);
   float a=h1(mod(i,per)),b=h1(mod(i+vec2(1,0),per)),c=h1(mod(i+vec2(0,1),per)),d=h1(mod(i+vec2(1,1),per));
   return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
-float fbm(vec2 p,float per){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*vn(p,per);p=p*2.+0.;per*=2.;a*=.5;}return s/.984;}
-float fbh(vec2 p,float per){float s=0.,a=.5;for(int i=0;i<9;i++){s+=a*vn(p,per);p=p*2.;per*=2.;a*=.54;}return s/1.08;}
+uniform int spZ; /* spZ is always 0: it only keeps the shader compiler from writing the loops out in full */
+float fbm(vec2 p,float per){float s=0.,a=.5;for(int i=0;i<6+spZ;i++){s+=a*vn(p,per);p=p*2.+0.;per*=2.;a*=.5;}return s/.984;}
+float fbh(vec2 p,float per){float s=0.,a=.5;for(int i=0;i<9+spZ;i++){s+=a*vn(p,per);p=p*2.;per*=2.;a*=.54;}return s/1.08;}
 vec3 wor(vec2 p,float per){vec2 i=floor(p),f=fract(p);float a=9.,b=9.;float id=0.;
-  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y);vec2 c=mod(i+g,per);vec2 o=h2(c)*.8+.1;float d=length(g+o-f);
+  for(int y=-1;y<=1+spZ;y++)for(int x=-1;x<=1+spZ;x++){vec2 g=vec2(x,y);vec2 c=mod(i+g,per);vec2 o=h2(c)*.8+.1;float d=length(g+o-f);
   if(d<a){b=a;a=d;id=h1(c+3.7);}else if(d<b)b=d;}return vec3(a,b,id);}
 `;
 GLSL.bakeNoise=GLSL.bakeCommon+`void main(){
@@ -135,18 +136,17 @@ GLSL.bakeNormal=GLSL.bakeCommon+`
   float B(vec2 u){float w=fbm(u*5.,5.);vec3 c=wor(u*7.+0.,7.);float cr=smoothstep(.0,.10,c.y-c.x);
     float r=1.-abs(fbm(u*9.,9.)*2.-1.);return w*.9+r*.45+cr*.05+(uPx>1500.?fbh(u*34.,34.):fbm(u*34.,34.))*.24;}
   void main(){float e=1./uPx,q=uPx/1024.;vec2 x=vec2(e,0.),y=vec2(0.,e);
-    vec2 a=vec2(A(vUv-x)-A(vUv+x),A(vUv-y)-A(vUv+y))*38.*q;
-    vec2 b=vec2(B(vUv-x)-B(vUv+x),B(vUv-y)-B(vUv+y))*22.*q;
+    vec2 a=vec2(0.),b=vec2(0.);for(int k=0;k<4+spZ;k++){vec2 u=k==0?vUv-x:k==1?vUv+x:k==2?vUv-y:vUv+y;float m=A(u),n=B(u);if(k==0){a.x=m;b.x=n;}else if(k==1){a.x-=m;b.x-=n;}else if(k==2){a.y=m;b.y=n;}else{a.y-=m;b.y-=n;}}
+    a=a*38.*q;b=b*22.*q;
     gl_FragColor=vec4(clamp(a*.5+.5,0.,1.),clamp(b*.5+.5,0.,1.));}`;
 // Trail: red clay with pebbles. Floor: dark soil with fallen leaves.
 GLSL.bakeGround=GLSL.bakeCommon+`
-uniform float uMode;
 vec4 clay(vec2 u){
   float n=fbm(u*5.,5.),m=fbm(u*22.,22.),f=fbm(u*90.,90.);
   float h=n*.32+m*.14+f*.05;
   vec3 c=mix(vec3(.085,.040,.022),vec3(.255,.112,.056),smoothstep(.25,.75,n*.6+m*.4));
   c*=.75+.5*f;
-  for(int k=0;k<3;k++){
+  for(int k=0;k<3+spZ;k++){
     float S=k==0?16.:k==1?34.:70.;
     vec2 q=u*S+vec2(3.3*float(k),1.7*float(k));q+= (vec2(vn(u*S*2.,S*2.),vn(u*S*2.+5.,S*2.))-.5)*.35;
     vec3 w=wor(q,S);
@@ -168,9 +168,9 @@ vec4 leaves(vec2 u){
   float h=n*.28+m*.12;
   float g=smoothstep(.50,.68,fbm(u*6.+0.,6.));
   c=mix(c,vec3(.050,.085,.014)*(.5+m),g*.8);h+=g*.08*m;
-  for(int k=0;k<5;k++){
+  for(int k=0;k<5+spZ;k++){
     float S=9.+4.*float(k);vec2 q=u*S;vec2 i=floor(q);
-    for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
+    for(int y=-1;y<=1+spZ;y++)for(int x=-1;x<=1+spZ;x++){
       vec2 ce=mod(i+vec2(x,y),S);float r=h1(ce+float(k)*7.1);if(r>.62)continue;
       vec2 o=h2(ce+float(k)*3.3);vec2 d=q-(i+vec2(x,y)+o);float a=r*31.;
       d=mat2(cos(a),-sin(a),sin(a),cos(a))*d;
@@ -185,12 +185,19 @@ vec4 leaves(vec2 u){
   }
   return vec4(c,h);
 }
-vec4 G(vec2 u){return uMode<.5||uMode>1.5&&uMode<2.5?clay(u):leaves(u);}
+#if MODE==0||MODE==2
+#define G clay
+#else
+#define G leaves
+#endif
 void main(){
-  if(uMode<1.5){vec4 g=G(vUv);gl_FragColor=vec4(sqrt(g.rgb),g.a);}
-  else{float e=1./uPx;vec2 x=vec2(e,0.),y=vec2(0.,e);
-    vec2 a=vec2(G(vUv-x).a-G(vUv+x).a,G(vUv-y).a-G(vUv+y).a)*11.*uPx/1024.;
-    gl_FragColor=vec4(clamp(a*.5+.5,0.,1.),0.,1.);}
+#if MODE<2
+  vec4 g=G(vUv);gl_FragColor=vec4(sqrt(g.rgb),g.a);
+#else
+  float e=1./uPx;vec2 x=vec2(e,0.),y=vec2(0.,e);
+    vec2 a=vec2(0.);for(int k=0;k<4+spZ;k++){float m=G(k==0?vUv-x:k==1?vUv+x:k==2?vUv-y:vUv+y).a;if(k==0)a.x=m;else if(k==1)a.x-=m;else if(k==2)a.y=m;else a.y-=m;}
+    a=a*11.*uPx/1024.;gl_FragColor=vec4(clamp(a*.5+.5,0.,1.),0.,1.);
+#endif
 }`;
 
 // ---------- ground ----------

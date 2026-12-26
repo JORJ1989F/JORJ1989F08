@@ -34,7 +34,7 @@ const U={uWind:{value:1},uClean:{value:0},uAlien:{value:0},uTime:{value:0},uRain
 const quadS=new THREE.Scene,quadC=new THREE.OrthographicCamera(-1,1,1,-1,0,1),quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),null);quad.frustumCulled=false;quadS.add(quad);
 const screenMat=(f,u)=>new THREE.ShaderMaterial({vertexShader:GLSL.bakeV,fragmentShader:f,uniforms:u,depthTest:false,depthWrite:false});
 const pass=(m,t)=>{quad.material=m;renderer.setRenderTarget(t);renderer.render(quadS,quadC)};
-function bake(f,size,u={}){const t=new THREE.WebGLRenderTarget(size,size,{depthBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping,anisotropy:16});const m=screenMat(f,{uPx:{value:size},...u});pass(m,t);renderer.setRenderTarget(null);m.dispose();return t.texture}
+function bake(f,size,u={}){const t=new THREE.WebGLRenderTarget(size,size,{depthBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping,anisotropy:16});const m=typeof f==='string'?screenMat(f,{uPx:{value:size},...u}):f;m.uniforms.uPx.value=size;pass(m,t);renderer.setRenderTarget(null);m.dispose();return t.texture}
 
 // ---------- scene ----------
 const scene=new THREE.Scene;scene.matrixWorldAutoUpdate=true;
@@ -344,8 +344,11 @@ more=More({$,U,PU,M,me,set,keys,save,ui,snd,scene,camera,renderer,cv,PLACES,UMB,
 addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(snd.c)paused?snd.hold(true):started&&snd.hold(false)});
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('The graphics card stopped','Your settings are saved. Load the page again, and if it keeps happening set Picture to Low.')});
 (async()=>{const bar=p=>$('go').style.setProperty('--p',p),rest=()=>new Promise(r=>setTimeout(r,16));await rest();
-  const T2=big?2:1;U.uNoise.value=bake(GLSL.bakeNoise,512*T2);bar(.04);await rest();U.uNrm.value=bake(GLSL.bakeNormal,1024*T2);
-  for(const[k,m]of[['uClay',0],['uFloor',1],['uClayN',2],['uFloorN',3]]){U[k].value=bake(GLSL.bakeGround,1024*T2,{uMode:{value:m}});await rest()}bar(.14);
+  // the six texture painters are built side by side while the bar moves
+  const T2=big?2:1,P6=[GLSL.bakeNoise,GLSL.bakeNormal,...[0,1,2,3].map(m=>'#define MODE '+m+'\n'+GLSL.bakeGround)].map(f=>screenMat(f,{uPx:{value:1}}));
+  {const s=new THREE.Scene(),g=new THREE.PlaneGeometry(2,2),t=new THREE.WebGLRenderTarget(4,4,{depthBuffer:false});for(const m of P6){const q=new THREE.Mesh(g,m);q.frustumCulled=false;s.add(q)}renderer.setRenderTarget(t);renderer.compile(s,new THREE.OrthographicCamera(-1,1,1,-1,0,1));renderer.setRenderTarget(null);t.dispose()}
+  U.uNoise.value=bake(P6[0],512*T2);bar(.04);await rest();U.uNrm.value=bake(P6[1],1024*T2);
+  for(const[k,m]of[['uClay',0],['uFloor',1],['uClayN',2],['uFloorN',3]]){U[k].value=bake(P6[2+m],1024*T2);await rest()}bar(.14);
   U.uAtlas.value=paintAtlas(T2);bar(.28);await rest();
   bar(.4);await rest();quality(set.quality);
   mark(set.place);$('goName').textContent=PLACES[set.place].name;$('blurb').textContent=PLACES[set.place].blurb;$('goText').textContent=PLACES[set.place].arriving;await grow(set.place,p=>bar(.4+.55*p));ui();weather(9);tick(.016);renderer.compile(scene,camera);
