@@ -4,7 +4,7 @@ Part of [JORJ-DOS](https://jorj1989f.github.io/JORJ1989F/). The games and apps a
 
 Produced by Jack Orville Rose Jr
 
-This repo holds 24 games and apps, about 969 MB in all.
+This repo holds 25 games and apps, about 969 MB in all.
 
 | Title | Folder | Extra files |
 | --- | --- | --- |
@@ -27,6 +27,7 @@ This repo holds 24 games and apps, about 969 MB in all.
 | ManicRulesGuitar | `games/fretlab/` | `game-data` branch |
 | Neon Borough | `games/neon-borough/` | `game-data` branch |
 | NewStart | `games/newstart/` |  |
+| Paper and Clay Studios | `games/paper-and-clay-studios/` |  |
 | Pocket Ref | `games/pocket-ref/` | `game-data` branch |
 | Rain Walk | `games/rain-walk/` |  |
 | Six Lantern Towns | `games/six-lantern-towns/` |  |
