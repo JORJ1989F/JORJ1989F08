@@ -162,7 +162,7 @@ function saveTheta(a){if(a.dataset.busy)return;a.dataset.busy=1;var t=a.textCont
 fetch(a.href).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var l=document.createElement('a'),u=URL.createObjectURL(new Blob([b],{type:'text/html'}));l.href=u;l.download='ManicRulesGuitar-Theta.html';document.body.append(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}).catch(function(){alert('That file could not be downloaded. Check your internet connection and try again.')}).finally(function(){delete a.dataset.busy;a.textContent=t})}
 </script></div>
  <div class="card"><h3>📄 Beta as one HTML file (2.20)</h3><p>The 2.20 Beta in a single file that opens in any browser, even from a USB stick.</p><a class="dl" href="https://jorj2026.github.io/fretlab/downloads/ManicRulesGuitar-2.20-Beta.html">Download the single HTML file</a></div>
- <div class="card"><h3>🌐 The whole website</h3><p>The complete source of this site (Original and Beta) is the <a href="https://github.com/JACKROSEJR/guitar">JACKROSEJR/guitar</a> repository, ready to publish on GitHub Pages or any static host. On GitHub, use <i>Code → Download ZIP</i>.</p></div>
+ <div class="card"><h3>🌐 The whole website</h3><p>The complete source of this site (Original and Beta) is the <a href="https://github.com/JORJ1989F/JORJ1989F08/tree/main/games/fretlab">JORJ1989F/JORJ1989F08</a> repository, ready to publish on GitHub Pages or any static host. On GitHub, use <i>Code → Download ZIP</i>.</p></div>
 </div>
 </main>
 <script>
