@@ -1329,7 +1329,7 @@ const A = (() => { let c = null, out, fxb, mus, amb, noise, brown, ks = {}, voic
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 /* the same game also lives in a game library page, which opens it with ?library in the address */
 const inLib = parent !== self && new URLSearchParams(location.search).has('library'), leaveLib = () => { try { parent.postMessage({ type: 'library:exit' }, location.origin); } catch (e) {} };
-let panel = null; const opened = i => i % 4 === 0 || (S.rings[i - 1] || 0) > 0 || (S.rings[i] || 0) > 0;
+let panel = null; const opened = i => i % 4 === 0 || window.GK_ALL || (S.rings[i - 1] || 0) > 0 || (S.rings[i] || 0) > 0;
 function show(html, cls = '') { const p = $('panel'); p.innerHTML = html; p.className = 'on ' + cls; panel = cls; document.body.dataset.menu = cls; const f = p.querySelector('[data-f]') || p.querySelector('button'); if (f) f.focus({ preventScroll: true }); p.scrollTop = 0; }
 function hide() { $('panel').className = ''; $('panel').innerHTML = ''; panel = null; document.body.dataset.menu = ''; canvas.focus?.(); }
 const rings = n => `<span class="rings" aria-label="${n} of 3 rings">${[1, 2, 3].map(i => `<i class="${i <= n ? 'r' : ''}"></i>`).join('')}</span>`, total = () => Object.values(S.rings).reduce((a, b) => a + b, 0);

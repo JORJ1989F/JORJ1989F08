@@ -103,7 +103,7 @@ let scene = 'title', frame = 0, Lv = null, OWS = null, CUT = null, banner = null
 const mask = { c: null, x: null };
 function go(fn) { fade = { a: fade.a, to: 1, cb: fn, spd: .06 }; }
 const completed = id => !!SAVE.done[id];
-const worldUnlocked = w => w === 1 || completed((w - 1) + '-4');
+const worldUnlocked = w => w === 1 || window.GK_ALL || completed((w - 1) + '-4');
 
 // ================= level loading =================
 const TERRAIN = new Set('#BCIV^~=Su.w><zxkevJ'.split(''));
