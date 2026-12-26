@@ -4,7 +4,7 @@ Part of [JORJ-DOS](https://jorj1989f.github.io/JORJ1989F/). The games and apps a
 
 Produced by Jack Orville Rose Jr
 
-This repo holds 22 games and apps, about 851 MB in all.
+This repo holds 23 games and apps, about 931 MB in all.
 
 | Title | Folder | Extra files |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ This repo holds 22 games and apps, about 851 MB in all.
 | Clay Studio | `games/clay-studio/` |  |
 | ClayStudio | `games/claystudio/` |  |
 | Dab and the Colourless Book | `games/dab/` |  |
+| Domes of Coral | `games/domes-of-coral/` |  |
 | EasyMix Studio | `games/easymix/` |  |
 | First Warm Rain | `games/first-warm-rain/` |  |
 | Foundry Nine | `games/foundry-nine/` |  |
