@@ -4,7 +4,7 @@ Three snail-shell guns guard a city of seven glass domes on a glowing reef. Traw
 
 Produced by Jack Orville Rose Jr
 
-- **Play:** https://jorj1989f.github.io/JORJ1989F/games/domes-of-coral/ or type `DOMES` in JORJ-DOS.
+- **Play:** https://jorj1989f.github.io/JORJ1989F08/games/domes-of-coral/ or type `DOMES` in JORJ-DOS.
 - **Fire:** J, K, L for the left, center and right gun. A and D lean the lines they fire along. **Mouse:** point and click. **Whale:** Space. **Pause:** Esc. **Controller:** X, Y, B, or the right stick and RT.
 - **Touch:** tap the left, center or right third of a phone. On a tablet, tap where you want to shoot.
 - **Places:** Kelp Gate, Glass Gardens, Reactor Dome, Trench Wall, Surface Storm, with ten bosses. Then night and storm rounds.
