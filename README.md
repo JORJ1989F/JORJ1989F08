@@ -1,0 +1,39 @@
+# JORJ1989F08
+
+Part of [JORJ-DOS](https://jorj1989f.github.io/JORJ1989F/). The games and apps are spread over JORJ1989F01 to JORJ1989F09 so that each repo stays under 1 GB. The front door, the library and the instruction books are in [JORJ1989F](https://github.com/JORJ1989F/JORJ1989F).
+
+Produced by Jack Orville Rose Jr
+
+This repo holds 22 games and apps, about 851 MB in all.
+
+| Title | Folder | Extra files |
+| --- | --- | --- |
+| Amber Orchard | `games/amber-orchard/` |  |
+| Aurora Hauler | `games/aurora-hauler/` |  |
+| Bible Verses | `games/bible-verses/` |  |
+| Cafe Corner | `games/cafe-corner/` |  |
+| Cinderglaze | `games/cinderglaze/` |  |
+| Clay Studio | `games/clay-studio/` |  |
+| ClayStudio | `games/claystudio/` |  |
+| Dab and the Colourless Book | `games/dab/` |  |
+| EasyMix Studio | `games/easymix/` |  |
+| First Warm Rain | `games/first-warm-rain/` |  |
+| Foundry Nine | `games/foundry-nine/` |  |
+| Fretly | `games/fretly/` |  |
+| Frostbound | `games/frostbound/` |  |
+| Kart Kingdom | `games/kart-kingdom/` |  |
+| Kitefur Trilogy | `games/kitefur/` |  |
+| ManicRulesGuitar | `games/fretlab/` | `game-data` branch |
+| Neon Borough | `games/neon-borough/` | `game-data` branch |
+| NewStart | `games/newstart/` |  |
+| Pocket Ref | `games/pocket-ref/` | `game-data` branch |
+| Rain Walk | `games/rain-walk/` |  |
+| Six Lantern Towns | `games/six-lantern-towns/` |  |
+| Wanderkith | `games/wanderkith/` |  |
+
+## Good to know
+
+- `games/shared/` is code that games here share. The other repos have their own copy of `games/shared/`, so a change there has to be made in each one.
+- The `game-data` branch holds the big maps, music, books and models. Games fetch them as they need them. Do not delete it.
+- Some games load files from a neighbour in this repo, so move them together: see the front door's README.
+- Buttons that say "Back to DOS" open `index.html` here, which passes people on to the front door.
