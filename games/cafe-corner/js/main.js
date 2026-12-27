@@ -23,7 +23,7 @@ const FOCUS={plants:[5.1,.7,4.3],art:[-7,2.2,-2],rug:[-.85,.1,1.2],clock:[3,2.5,
 const V=()=>new THREE.Vector3(),v0=V(),v1=V(),v2=V();
 class Game{
   constructor(){this.opt={sfx:7,music:5,vibration:true,hints:true,focusAlways:false,autoPause:true,...(read(OPTS)||{})};this.pic={quality:'auto',res:'auto',player:0,view:'cafe',bloom:true,...(read(PIC)||{})};this.inLibrary=!!window.Library?.inside;this.s=null;this.sim=null;this.scene='boot';this.paused=false;this.cam=new THREE.PerspectiveCamera(30,1.6,.08,220);this.rig={p:V().set(-17,3,9),t:V().set(-8,2.4,1),f:42,init:false};this.orb={az:0,el:.56,z:1,px:0,pz:0};this.yaw=PI;this.pitch=-.12;this.dayT=1.085;this.frame=0;this.tags=new Map();this.applyOpts();}
-  get detail(){let q=this.pic.quality;if(q==='auto')q=phone?'low':tablet?'medium':this.soft?'low':'high';return{...DETAIL[q],name:q};}
+  get detail(){let q=this.pic.quality;if(q==='auto')q='low';return{...DETAIL[q],name:q};}
   applyOpts(){audio.v.sfx=this.opt.sfx;audio.v.music=this.opt.music;audio.volumes();input.set.vibration=this.opt.vibration;document.body.classList.toggle('ring',!!this.opt.focusAlways);}
   saveOpts(){write(OPTS,this.opt);write(PIC,this.pic);this.applyOpts();this.applyDetail();}
   applyDetail(){if(!this.c3)return;const d=this.detail,q=this.c3.q;const was=q.ao+'|'+q.msaa+'|'+q.res;q.ao=d.ao;q.msaa=d.msaa;q.bloom=this.pic.bloom?1:0;q.dof=this.pic.bloom?d.dof:0;q.res=this.pic.res;hairQ.k=d.hair;this.world.shQ=d.sh;Object.assign(this.show.o,{near:d.near,pals:d.pals,half:d.half,player:this.pic.player});if(this.world.S.street)for(const m of this.world.movers)m.visible=!!d.cars;this.size(was!==q.ao+'|'+q.msaa+'|'+q.res);if(this.show.walkers.length!==d.walk&&this.ready)this.show.street(d.walk);}

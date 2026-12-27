@@ -28,7 +28,7 @@ const Aud = (() => {
     boss: t => { tone(150, t, .25, 'square', .25, 0, 60); noise(t, .2, .2, 500); }, calm: t => { [784, 988, 1175, 1568].forEach((f, i) => tone(f, t + i * .18, .9, 'sine', .22)); },
     splash: t => { noise(t, .5, .3, 500); tone(300, t, .4, 'sine', .15, 0, 80); }, ui: t => tone(660, t, .08, 'triangle', .15), page: t => noise(t, .22, .18, 1500), crumble: t => noise(t, .15, .12, 300), shoot: t => tone(700, t, .14, 'sawtooth', .12, 0, 300), whoosh: t => noise(t, .3, .1, 1200),
   };
-  function sfx(n, k) { if (!ctx || muted) return; try { SFX[n] && SFX[n](ctx.currentTime + .005, k); } catch (e) { } }
+  function sfx(n, k) {window.Rumble&&Rumble.sfx(n); if (!ctx || muted) return; try { SFX[n] && SFX[n](ctx.currentTime + .005, k); } catch (e) { } }
   // ---- music ----
   const PROF = [
     { n: 'title', bpm: 126, bar: 3, root: 60, scale: [0, 2, 4, 7, 9], prog: [[0, 'M'], [9, 'm'], [2, 'm'], [7, '7']], lead: .5, sw: .1 },

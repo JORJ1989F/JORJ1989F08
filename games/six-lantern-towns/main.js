@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id), el=$('screen');
 const deep=(a,b)=>{for(const k in b)if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k])deep(a[k],b[k]);else a[k]=b[k];return a;};
 if(SV.desktop)for(const m of SV.desktop.mods()||[])try{deep(T,m.tuning||{});deep(ENEMIES,m.enemies||{});if(m.waves)for(const k in m.waves){const[z,w]=k.split('-');Object.assign(ZONES[z].waves[w],m.waves[k]);}}catch(e){console.warn('mod',e);}
 const small=matchMedia('(pointer:coarse)').matches; const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const opt=deep({vol:{master:.85,music:.65,sfx:.85,voice:.95,menu:.7},subs:true,text:1,shake:reduce?.2:1,flash:!reduce,contrast:false,hints:true,talk:true,autoBase:true,hold:true,sens:1,assist:true,invert:false,rumble:true,quality:small?'low':'medium',auto:true,fps:false,uncapped:false,win:'full',keys:{...DEFAULT_KEYS},pad:{...DEFAULT_PAD},slot:0},SV.loadSettings()||{});
+const opt=deep({vol:{master:.85,music:.65,sfx:.85,voice:.95,menu:.7},subs:true,text:1,shake:reduce?.2:1,flash:!reduce,contrast:false,hints:true,talk:true,autoBase:true,hold:true,sens:1,assist:true,invert:false,rumble:true,quality:'low',auto:true,fps:false,uncapped:false,win:'full',keys:{...DEFAULT_KEYS},pad:{...DEFAULT_PAD},slot:0},SV.loadSettings()||{});
 const G=window.G={opt,slotI:opt.slot|0,desktop:!!SV.desktop,sim:null,paused:false,screen:null,prev:null}; G.slot=SV.loadSlot(G.slotI);
 const S=G.S=new Stage($('view'),opt), hud=G.hud=new Hud($('hud')), au=G.au=new Audio6(); au.vol={...opt.vol}; let last=0,acc=0,buffer=[0,0],loading=false,cine=null,radioT=0,fpsA=60,hitstop=0,heat=0,saveT=0;
 const saveOpt=()=>SV.saveSettings(opt), saveSlot=()=>SV.saveSlot(G.slotI,G.slot);

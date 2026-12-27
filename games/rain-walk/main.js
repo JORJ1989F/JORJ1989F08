@@ -92,7 +92,7 @@ function resize(){boardL=null;const w=Math.max(1,cv.clientWidth),h=Math.max(1,cv
   let k=ultra?Math.min(4,cap(UHD)):!hq?Math.min(dpr,2,cap(1.1e6))*scale:Math.min(Math.min(Math.max(dpr,touch?1:1.25),cap(touch?1.9e6:6e6))*scale,cap(UHD),Math.max(dpr,2));
   const nw=Math.max(2,Math.round(w*k)),nh=Math.max(2,Math.round(h*k));camera.aspect=w/h;camera.fov=w>h?70:lerp(70,88,clamp((1-w/h)/.5,0,1));aim();camera.updateProjectionMatrix();U.uAspect.value=w/h;aoM.uniforms.uScale.value=.5/Math.tan(camera.fov*Math.PI/360);
   if(nw==W&&nh==H&&RT)return;W=nw;H=nh;$('res').textContent=W+' × '+H;renderer.setPixelRatio(1);renderer.setSize(W,H,false);targets()}
-function quality(q){const was=hq;hq=q!='low';if(q!='low')weak=false;ultra=q=='4k';ceil=9;scale=q=='low'?.85:1;PU.uSharp.value=hq?.55:0;M.leaf.alphaToCoverage=hq;if(hq)M.leaf.defines.A2C=1;else delete M.leaf.defines.A2C;M.leaf.needsUpdate=true;PU.uAO.value=hq?1:0;if(was!=hq&&RT){targets()}resize()}
+function quality(q){const was=hq;hq=q!='low'&&q!='auto';if(q!='low')weak=false;ultra=q=='4k';ceil=9;scale=q=='low'||q=='auto'?.85:1;PU.uSharp.value=hq?.55:0;M.leaf.alphaToCoverage=hq;if(hq)M.leaf.defines.A2C=1;else delete M.leaf.defines.A2C;M.leaf.needsUpdate=true;PU.uAO.value=hq?1:0;if(was!=hq&&RT){targets()}resize()}
 // a second, upside-down look at the world for ponds and wet streets lying at height zero
 const mirCam=new THREE.PerspectiveCamera;mirCam.layers.set(1);const mirP=new THREE.Plane,mirV=new THREE.Vector4,mirQ=new THREE.Vector4,look3=V3(),bias=new THREE.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);
 function reflect_(){const p=camera.position;camera.getWorldDirection(look3);mirCam.position.set(p.x,-p.y,p.z);mirCam.up.set(0,1,0).applyQuaternion(camera.quaternion);mirCam.up.y*=-1;mirCam.up.negate();mirCam.lookAt(p.x+look3.x,-(p.y+look3.y),p.z+look3.z);
@@ -312,7 +312,7 @@ addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);addEventListener('b
 // ---------- game controller (standard mapping) ----------
 let padWas=[],padSeen=false,padLive=null,repeat=0;
 const dead=v=>{const a=Math.abs(v);return a<.14?0:Math.sign(v)*Math.pow((a-.14)/.86,1.5)};
-function rumble(strong,weak,ms){try{const a=padLive&&padLive.vibrationActuator;if(a&&!calm)a.playEffect('dual-rumble',{duration:ms,strongMagnitude:strong,weakMagnitude:weak}).catch(()=>{})}catch(e){}}
+function rumble(strong,weak,ms){window.Rumble&&Rumble.phone(strong,ms);try{const a=padLive&&padLive.vibrationActuator;if(a&&!calm)a.playEffect('dual-rumble',{duration:ms,strongMagnitude:strong,weakMagnitude:weak}).catch(()=>{})}catch(e){}}
 const fields=()=>[...$('panel').querySelectorAll('button:not(:disabled),input,summary')].filter(e=>e.offsetParent);
 function readPad(dt){let g=null;try{for(const p of navigator.getGamepads?navigator.getGamepads():[])if(p&&p.connected&&(p.mapping=='standard'||p.axes.length>=4)){g=p;if(p.buttons.some(b=>b.pressed))break}}catch(e){}
   padLive=g;if(!g){if(padSeen){pad.mx=pad.my=pad.lx=pad.ly=pad.run=0;padSeen=false}return}

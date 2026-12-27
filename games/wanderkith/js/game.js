@@ -19,7 +19,7 @@ import {clamp,lerp,damp,angDamp,wait,rnd,pick,smooth,noise2} from './util.js';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),play=AU.play,KEY='wanderkith-save-1',SKEY='wanderkith-set-1';
 const coarse=matchMedia('(pointer:coarse)').matches;
 const Q=new URLSearchParams(location.search);
-const G=window.G={S:null,set:{res:'auto',detail:coarse?'med':'high',music:.7,sfx:.8,text:1,pace:1,timing:true,ask:true,run:false},time:.36,speed:1,hitstop:0,stage:null,room:null,mode:'load',yaw:0,pitch:.27,dist:7.2,t:0};
+const G=window.G={S:null,set:{res:'auto',detail:'low',music:.7,sfx:.8,text:1,pace:1,timing:true,ask:true,run:false},time:.36,speed:1,hitstop:0,stage:null,room:null,mode:'load',yaw:0,pitch:.27,dist:7.2,t:0};
 try{Object.assign(G.set,JSON.parse(localStorage.getItem(SKEY)||'{}'));}catch(e){}
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 const fresh=()=>({v:1,name:'Wren',hero:'wren',party:[],barn:[],bag:{oat:0,salve:2},coins:300,lit:0,flags:{},seen:{},beat:{},loot:{},town:'fern',visited:{fern:1},pos:null,room:null,time:.34,start:null,play:0});
