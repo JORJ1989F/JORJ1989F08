@@ -10,7 +10,7 @@ function own(st){var a=[],n=lenD.get.call(st);for(var i=0;i<n;i++){var x=k.call(
 S.getItem=function(x){return g.call(this,P+x)};S.setItem=function(x,v){return se.call(this,P+x,v)};S.removeItem=function(x){return r.call(this,P+x)};
 S.key=function(i){var a=own(this)[i];return a==null?null:a.slice(P.length)};S.clear=function(){var t=this;own(t).forEach(function(x){r.call(t,x)})};
 Object.defineProperty(S,'length',{configurable:true,get:function(){return own(this).length}});try{if(g.call(localStorage,P+'fretlab.nointro')==null)se.call(localStorage,P+'fretlab.nointro','1')}catch(e){}document.documentElement.classList.add('in-theta')})();</script>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="../../shared/stamp.js" data-updated="2026-12-28 02:40 ET" defer></script>
 <meta name="author" content="Jack Orville Rose Jr.">
 <script id="flFeat">(function(){var K='fretlab.feat',D={bhcc:false,shell:true};
 function rd(){var o={};try{o=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}var r={};for(var k in D)r[k]=(k in o)?!!o[k]:D[k];return r}
@@ -43531,7 +43531,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(boot,500);setTimeout(boot,2000);
 })();
 </script>
-<div id="lastUpdateStamp" style="position:fixed;right:6px;bottom:4px;font-size:8pt;line-height:1.2;color:#777;background:transparent;border-radius:0;z-index:2147483647;pointer-events:none;user-select:none;margin:0;padding:0">Last updated: 2026-12-21 20:50 EST</div>
+<div id="lastUpdateStamp" style="position:fixed;right:6px;bottom:4px;font-size:8pt;line-height:1.2;color:#777;background:transparent;border-radius:0;z-index:2147483647;pointer-events:none;user-select:none;margin:0;padding:0">Last updated: 2026-12-28 02:40 ET</div>
 <script id="bvLoader">/* Build a Volume: the engine, studio and page load the first time the section opens */
 (function(){function go(){var card=document.getElementById('buildvol'),body=document.getElementById('buildvolBody');if(!card||!body)return;
  function load(){if(!card.open||body.dataset.bvMounted)return;(window.__flLazy?window.__flLazy('buildvol'):Promise.reject(new Error('loader'))).then(function(){window.BVUI.mount(body)}).catch(function(e){body.innerHTML='<p>Build a Volume could not load ('+(e&&e.message||e)+'). Check that buildvol.js is next to this page.</p>'})}

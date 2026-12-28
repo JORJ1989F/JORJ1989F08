@@ -1,6 +1,6 @@
 // Clay Studio. Produced by Jack Orville Rose Jr.
 // Offline support: keep a copy of the app on the device.
-const VERSION = 'clay-studio-v7-kit1';
+const VERSION = 'clay-studio-v7-kit2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'js/app.js', 'js/gl.js', 'js/math.js', 'js/shapes.js', 'js/glb.js', 'js/sound.js', 'js/demos.js', 'js/whatsnew.js', 'js/two.js', 'pc.html', 'data/models.json', 'data/maps.json', 'data/kit.json', 'assets/manifest.json'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
